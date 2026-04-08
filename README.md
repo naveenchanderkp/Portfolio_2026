@@ -2,6 +2,8 @@
 
 Personal developer portfolio — React (Vite), Tailwind CSS, Framer Motion.
 
+**Repo:** [github.com/naveenchanderkp/Portfolio_2026](https://github.com/naveenchanderkp/Portfolio_2026)
+
 ## Quick start
 
 ```bash
@@ -20,4 +22,6 @@ See **[SETUP.md](./SETUP.md)** for GitHub Pages, Vercel, Cloudflare, and Hosting
 
 ## Live site
 
-Add your production URL here after deploy (e.g. Vercel or GitHub Pages).
+After Vercel deploy, your URL will look like `https://portfolio-2026-xxx.vercel.app` (or your custom domain).
+
+GitHub Pages (after enabling Actions): `https://naveenchanderkp.github.io/Portfolio_2026/`
