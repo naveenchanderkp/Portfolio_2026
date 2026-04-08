@@ -45,13 +45,16 @@ Build output: `client/dist/` (`npm run build`).
 
 ### 2) Vercel (free tier — recommended for simplicity)
 
-1. Push the project to GitHub.
-2. [vercel.com](https://vercel.com) → **Add New Project** → import the repo.
-3. Set **Root Directory** to **`client`**.
-4. Framework: **Vite** (auto). Build: `npm run build`, Output: **`dist`**.
-5. Deploy. You get a URL like `https://your-app.vercel.app` plus HTTPS.
+This repo includes **`vercel.json` at the repository root** so the app in `client/` builds correctly.
 
-`client/vercel.json` already includes SPA rewrites.
+1. Push the project to GitHub.
+2. [vercel.com](https://vercel.com) → **Add New Project** → import **`Portfolio_2026`**.
+3. **Important — Root Directory:** open **Edit** next to the repo name and **clear** the field (leave empty), or set it to **`.`**.  
+   Do **not** leave it as `client` unless you switch off the root config; if Root Directory is `client`, use Build `npm run build` and Output **`dist`** only (no root `vercel.json` logic).
+4. Framework: leave **Vite** or **Other** — the root `vercel.json` sets install/build/output.
+5. **Deploy**. Open the site from the green **Ready** deployment (avoid old/broken URLs).
+
+If you see **404 NOT_FOUND**, the deployment never succeeded or the URL is wrong — check **Deployments** for errors, fix **Root Directory** as above, then **Redeploy**.
 
 ---
 
