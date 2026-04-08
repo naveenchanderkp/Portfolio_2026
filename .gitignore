@@ -1,0 +1,15 @@
+# Dependencies & build
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
