@@ -45,16 +45,17 @@ Build output: `client/dist/` (`npm run build`).
 
 ### 2) Vercel (free tier — recommended for simplicity)
 
-This repo includes **`vercel.json` at the repository root** so the app in `client/` builds correctly.
+The app lives in **`client/`**. Vercel must build **that** folder (not the repo root alone).
 
 1. Push the project to GitHub.
-2. [vercel.com](https://vercel.com) → **Add New Project** → import **`Portfolio_2026`**.
-3. **Important — Root Directory:** open **Edit** next to the repo name and **clear** the field (leave empty), or set it to **`.`**.  
-   Do **not** leave it as `client` unless you switch off the root config; if Root Directory is `client`, use Build `npm run build` and Output **`dist`** only (no root `vercel.json` logic).
-4. Framework: leave **Vite** or **Other** — the root `vercel.json` sets install/build/output.
-5. **Deploy**. Open the site from the green **Ready** deployment (avoid old/broken URLs).
+2. [vercel.com](https://vercel.com) → your project → **Settings → General**.
+3. **Root Directory** → set to **`client`** (type `client` and save). This is required.
+4. **Settings → Build & Deployment** → clear any **overrides** for Install / Build / Output so Vercel uses the Vite defaults (`npm run build`, output **`dist`** inside `client/`).
+5. **Deployments** → **Redeploy** the latest (disable “use build cache” once if you had errors).
 
-If you see **404 NOT_FOUND**, the deployment never succeeded or the URL is wrong — check **Deployments** for errors, fix **Root Directory** as above, then **Redeploy**.
+`client/vercel.json` sets `"framework": "vite"` and SPA rewrites.
+
+**If you see `404` on `https://….vercel.app/`:** almost always **Root Directory** is wrong (empty or `.`) or **Output** is set to `client/dist` while Root is already `client` (should be only **`dist`**). Fix → Redeploy.
 
 ---
 
