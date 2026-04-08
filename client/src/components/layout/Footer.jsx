@@ -20,6 +20,13 @@ export function Footer() {
           >
             LinkedIn
           </a>
+          <a
+            href={PROFILE.resumeUrl}
+            download={PROFILE.resumeDownloadFilename}
+            className="hover:text-brand"
+          >
+            Resume
+          </a>
           <a href="#top" className="hover:text-brand">
             Back to top
           </a>

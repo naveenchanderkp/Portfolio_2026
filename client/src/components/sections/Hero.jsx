@@ -75,8 +75,8 @@ export function Hero() {
                 <span aria-hidden>→</span>
               </motion.a>
               <motion.a
-                href="/resume.pdf"
-                download
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeDownloadFilename}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-6 py-3.5 text-sm font-semibold text-zinc-900 shadow-sm transition hover:border-zinc-300 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-500"

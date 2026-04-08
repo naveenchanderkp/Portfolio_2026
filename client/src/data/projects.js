@@ -3,6 +3,15 @@
  */
 export const PROJECTS = [
   {
+    id: 'prodmax',
+    title: 'ProdMax',
+    description:
+      'Enterprise product work at Cavin Infotech: React SPA with Redux for state, modular CSS for layout and theming, and ongoing production enhancements shipped with the team.',
+    techStack: ['React', 'Redux', 'CSS', 'JavaScript'],
+    githubLink: '',
+    liveLink: '',
+  },
+  {
     id: 'devops-hub',
     title: 'DevOps Hub',
     description:

@@ -1,9 +1,13 @@
 import { Reveal } from '../common/Reveal.jsx';
+import { PremiumCard, premiumTextBody, premiumTextTitle, premiumVariantForIndex } from '../common/PremiumCard.jsx';
 import { PROFILE } from '../../data/profile.js';
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 py-20 sm:py-28">
+    <section
+      id="experience"
+      className="scroll-mt-24 bg-[#fafaf9] py-20 dark:bg-zinc-950 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand">
@@ -14,25 +18,30 @@ export function Experience() {
           </p>
         </Reveal>
 
-        <ul className="relative mt-12 space-y-6 border-l border-zinc-200 pl-8 dark:border-zinc-800">
-          {PROFILE.experience.map((job, i) => (
-            <Reveal key={job.company} as="li" delay={i * 0.06} className="relative">
-              <span className="absolute -left-[21px] top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand dark:border-zinc-950" />
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-                    {job.company}
-                  </h3>
-                  <span className="text-sm font-medium text-brand">
-                    {job.period}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {job.summary}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {PROFILE.experience.map((job, i) => {
+            const variant = premiumVariantForIndex(i);
+            const isOcean = variant === 'ocean';
+            return (
+              <Reveal key={job.company} delay={i * 0.06}>
+                <PremiumCard variant={variant} className="flex h-full flex-col">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className={premiumTextTitle(variant)}>{job.company}</h3>
+                    <span
+                      className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
+                        isOcean
+                          ? 'bg-white/20 text-white ring-1 ring-white/30'
+                          : 'bg-brand/12 text-brand ring-1 ring-brand/20 dark:bg-brand/20'
+                      }`}
+                    >
+                      {job.period}
+                    </span>
+                  </div>
+                  <p className={`mt-4 flex-1 ${premiumTextBody(variant)}`}>{job.summary}</p>
+                </PremiumCard>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

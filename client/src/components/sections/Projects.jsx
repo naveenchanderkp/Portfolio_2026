@@ -1,10 +1,26 @@
-import { motion } from 'framer-motion';
 import { Reveal } from '../common/Reveal.jsx';
+import { ProjectCard } from '../projects/ProjectCard.jsx';
 import { PROJECTS } from '../../data/projects.js';
+
+/** Bento spans: row1 featured + medium, row2 three tiles (12-col grid) */
+function bentoClass(index) {
+  const base = 'col-span-12';
+  const lg = [
+    'lg:col-span-7', // 0 — hero width
+    'lg:col-span-5',
+    'lg:col-span-4',
+    'lg:col-span-4',
+    'lg:col-span-4',
+  ];
+  return `${base} ${lg[index] ?? 'lg:col-span-4'}`;
+}
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 border-y border-zinc-200/80 bg-zinc-50 py-20 dark:border-zinc-800/80 dark:bg-zinc-950/50 sm:py-28">
+    <section
+      id="projects"
+      className="scroll-mt-24 border-y border-stone-200/60 bg-[#f7f5f2] py-20 dark:border-zinc-800/80 dark:bg-zinc-950 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand">
@@ -14,60 +30,15 @@ export function Projects() {
             Selected work
           </p>
           <p className="mt-4 text-zinc-600 dark:text-zinc-400">
-            Highlights from recent builds — update the list in{' '}
-            <code className="rounded bg-zinc-200/80 px-1.5 py-0.5 text-sm dark:bg-zinc-800">
-              src/data/projects.js
-            </code>
-            .
+            Highlights from recent builds — production apps, internal tools, and products I&apos;ve contributed to
+            with React, Redux, and full-stack delivery.
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-6 lg:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-12 gap-5 lg:gap-6">
           {PROJECTS.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.05}>
-              <motion.article
-                whileHover={{ y: -4 }}
-                className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
-              >
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-                  {p.title}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {p.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {(p.techStack || []).map((t) => (
-                    <span
-                      key={t}
-                        className="rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand dark:text-brand"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-                  {p.githubLink ? (
-                    <a
-                      href={p.githubLink}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-zinc-800 underline-offset-4 hover:underline dark:text-zinc-200"
-                    >
-                      GitHub
-                    </a>
-                  ) : null}
-                  {p.liveLink ? (
-                    <a
-                      href={p.liveLink}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                        className="text-brand underline-offset-4 hover:underline"
-                    >
-                      Live demo
-                    </a>
-                  ) : null}
-                </div>
-              </motion.article>
+            <Reveal key={p.id} as="li" delay={i * 0.06} className={bentoClass(i)}>
+              <ProjectCard project={p} index={i} featured={i === 0} />
             </Reveal>
           ))}
         </ul>

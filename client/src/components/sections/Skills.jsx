@@ -1,35 +1,35 @@
-import { motion } from 'framer-motion';
 import { Reveal } from '../common/Reveal.jsx';
+import { PremiumCard, PREMIUM_VARIANTS } from '../common/PremiumCard.jsx';
+import { TechStackPill } from '../common/TechStackPill.jsx';
 import { PROFILE } from '../../data/profile.js';
 
-function SkillGroup({ title, items, delay }) {
+function SkillGroup({ title, items, delay, variant }) {
+  const isOcean = variant === 'ocean';
   return (
-    <Reveal
-      delay={delay}
-      className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-    >
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-        {title}
-      </h3>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {items.map((skill) => (
-          <motion.li
-            key={skill}
-            whileHover={{ y: -2 }}
-            className="rounded-lg border border-zinc-200 bg-brand-soft/50 px-3 py-1.5 text-sm font-medium text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-100"
-          >
-            {skill}
-          </motion.li>
-        ))}
-      </ul>
+    <Reveal delay={delay}>
+      <PremiumCard variant={variant}>
+        <h3
+          className={`text-sm font-semibold uppercase tracking-wide ${isOcean ? 'text-white/80' : 'text-zinc-500 dark:text-zinc-400'}`}
+        >
+          {title}
+        </h3>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {items.map((skill) => (
+            <li key={skill}>
+              <TechStackPill name={skill} surface={isOcean ? 'onDark' : 'default'} />
+            </li>
+          ))}
+        </ul>
+      </PremiumCard>
     </Reveal>
   );
 }
 
 export function Skills() {
   const { frontend, backend, database } = PROFILE.skills;
+  const v = PREMIUM_VARIANTS;
   return (
-    <section id="skills" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="skills" className="scroll-mt-24 bg-[#f7f5f2] py-20 dark:bg-zinc-950 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand">
@@ -43,10 +43,10 @@ export function Skills() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <SkillGroup title="Frontend" items={frontend} delay={0} />
-          <SkillGroup title="Backend" items={backend} delay={0.06} />
-          <SkillGroup title="Database" items={database} delay={0.12} />
+        <div className="mt-14 grid min-h-[200px] gap-6 md:grid-cols-3 md:gap-7">
+          <SkillGroup title="Frontend" items={frontend} delay={0} variant={v[0]} />
+          <SkillGroup title="Backend" items={backend} delay={0.06} variant={v[1]} />
+          <SkillGroup title="Database" items={database} delay={0.12} variant={v[2]} />
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { Reveal } from '../common/Reveal.jsx';
+import { PremiumCard } from '../common/PremiumCard.jsx';
 import { PROFILE } from '../../data/profile.js';
 
 const initial = { name: '', email: '', subject: '', message: '' };
@@ -60,9 +61,10 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 border-t border-zinc-200/80 bg-zinc-50 py-20 dark:border-zinc-800/80 dark:bg-zinc-950/50 sm:py-28"
+      className="scroll-mt-24 border-t border-stone-200/80 bg-[#fafaf9] py-20 dark:border-zinc-800/80 dark:bg-zinc-950 sm:py-28"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-12 lg:grid-cols-2">
         <Reveal>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand">
             Contact
@@ -100,10 +102,11 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <motion.form
-            onSubmit={onSubmit}
-            className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-8"
-          >
+          <PremiumCard variant="frost" className="!p-0">
+            <motion.form
+              onSubmit={onSubmit}
+              className="p-6 sm:p-8"
+            >
             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Name
               <input
@@ -159,11 +162,69 @@ export function Contact() {
               type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-6 w-full rounded-xl bg-brand py-3 text-sm font-semibold text-white shadow-float transition hover:bg-brand-hover"
+              className="mt-6 w-full rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(0,123,255,0.35)] transition hover:bg-brand-hover"
             >
               Open in email app
             </motion.button>
           </motion.form>
+          </PremiumCard>
+        </Reveal>
+      </div>
+
+        <Reveal delay={0.12} className="mt-16">
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-white via-[#f7f5f2] to-brand/[0.06] p-8 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.03] dark:border-zinc-700/70 dark:from-zinc-900/95 dark:via-zinc-950 dark:to-brand/[0.12] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] dark:ring-white/[0.06] sm:p-10">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/15 blur-3xl dark:bg-brand/20"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl dark:bg-teal-500/15"
+            />
+            <div className="relative">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                After you reach out
+              </p>
+              <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+                A clear, professional next step
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                I read every message. You&apos;ll get a thoughtful reply — usually within one business day — with
+                availability and how we might work together.
+              </p>
+              <div className="mt-8 grid gap-6 border-t border-zinc-200/80 pt-8 dark:border-zinc-700/80 sm:grid-cols-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+                    Response
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    ~24h on weekdays
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+                    Time zone
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    IST (Chennai)
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+                    Connect
+                  </p>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-1 inline-flex text-sm font-semibold text-brand underline-offset-4 transition hover:underline"
+                  >
+                    LinkedIn profile
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>
